@@ -1,5 +1,6 @@
 package duongvip.app.recipecookingapp.controller;
 
+import android.util.Log;
 import androidx.annotation.NonNull;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
@@ -18,6 +19,7 @@ import duongvip.app.recipecookingapp.model.Recipe;
 import duongvip.app.recipecookingapp.utils.Constants;
 
 public class FavoriteController {
+    private static final String TAG = "CookGuide_Favorite";
     private final String currentUserId;
 
     public interface ActionCallback {
@@ -27,9 +29,11 @@ public class FavoriteController {
     public FavoriteController() {
         FirebaseAuth auth = FirebaseAuth.getInstance();
         currentUserId = auth.getCurrentUser() != null ? auth.getCurrentUser().getUid() : "";
+        Log.d(TAG, "FavoriteController init: userId=" + currentUserId);
     }
 
     public void addFavorite(Recipe recipe, ActionCallback callback) {
+        Log.d(TAG, "addFavorite: recipeId=" + recipe.getId());
         Map<String, Object> data = new HashMap<>();
         data.put("id", currentUserId + "_" + recipe.getId());
         data.put("userId", currentUserId);
@@ -41,39 +45,58 @@ public class FavoriteController {
 
         FirebaseDatabase.getInstance().getReference(Constants.DB_FAVORITES)
             .child(currentUserId).child(recipe.getId()).setValue(data)
-            .addOnSuccessListener(unused -> callback.onResult(true))
-            .addOnFailureListener(e -> callback.onResult(false));
+            .addOnSuccessListener(unused -> {
+                Log.d(TAG, "addFavorite: success recipeId=" + recipe.getId());
+                callback.onResult(true);
+            })
+            .addOnFailureListener(e -> {
+                Log.e(TAG, "addFavorite: failed recipeId=" + recipe.getId() + " — " + e.getMessage());
+                callback.onResult(false);
+            });
     }
 
     public void removeFavorite(String recipeId, ActionCallback callback) {
+        Log.d(TAG, "removeFavorite: recipeId=" + recipeId);
         FirebaseDatabase.getInstance().getReference(Constants.DB_FAVORITES)
             .child(currentUserId).child(recipeId).removeValue()
-            .addOnSuccessListener(unused -> callback.onResult(true))
-            .addOnFailureListener(e -> callback.onResult(false));
+            .addOnSuccessListener(unused -> {
+                Log.d(TAG, "removeFavorite: success recipeId=" + recipeId);
+                callback.onResult(true);
+            })
+            .addOnFailureListener(e -> {
+                Log.e(TAG, "removeFavorite: failed recipeId=" + recipeId + " — " + e.getMessage());
+                callback.onResult(false);
+            });
     }
 
     public void isFavorite(String recipeId, ActionCallback callback) {
+        Log.d(TAG, "isFavorite: recipeId=" + recipeId);
         FirebaseDatabase.getInstance().getReference(Constants.DB_FAVORITES)
             .child(currentUserId).child(recipeId)
             .addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    callback.onResult(snapshot.exists());
+                    boolean exists = snapshot.exists();
+                    Log.d(TAG, "isFavorite: recipeId=" + recipeId + " exists=" + exists);
+                    callback.onResult(exists);
                 }
 
                 @Override
                 public void onCancelled(@NonNull DatabaseError error) {
+                    Log.e(TAG, "isFavorite cancelled: " + error.getCode() + " " + error.getMessage());
                     callback.onResult(false);
                 }
             });
     }
 
     public void getFavoriteList(OnDataLoadListener<List<Favorite>> listener) {
+        Log.d(TAG, "getFavoriteList: userId=" + currentUserId);
         FirebaseDatabase.getInstance().getReference(Constants.DB_FAVORITES)
             .child(currentUserId).orderByChild("addedAt")
             .addValueEventListener(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
+                    Log.d(TAG, "getFavoriteList onDataChange: count=" + snapshot.getChildrenCount());
                     List<Favorite> list = new ArrayList<>();
                     for (DataSnapshot child : snapshot.getChildren()) {
                         Favorite fav = child.getValue(Favorite.class);
@@ -85,6 +108,7 @@ public class FavoriteController {
 
                 @Override
                 public void onCancelled(@NonNull DatabaseError error) {
+                    Log.e(TAG, "getFavoriteList cancelled: " + error.getCode() + " " + error.getMessage());
                     listener.onDataLoaded(new ArrayList<>());
                 }
             });
