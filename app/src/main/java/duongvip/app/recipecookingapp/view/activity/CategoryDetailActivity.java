@@ -51,6 +51,7 @@ public class CategoryDetailActivity extends AppCompatActivity {
                 .addValueEventListener(new ValueEventListener() {
                     @Override
                     public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        if (binding == null) return;
                         recipeList.clear();
                         for (DataSnapshot child : snapshot.getChildren()) {
                             Recipe r = child.getValue(Recipe.class);

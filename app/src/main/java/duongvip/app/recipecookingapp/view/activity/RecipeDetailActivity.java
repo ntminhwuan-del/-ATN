@@ -86,6 +86,7 @@ public class RecipeDetailActivity extends AppCompatActivity {
     }
 
     private void bindRecipeData(Recipe recipe) {
+        if (binding == null) return;
         if (getSupportActionBar() != null) getSupportActionBar().setTitle(recipe.getName());
 
         binding.tvRecipeName.setText(recipe.getName());
@@ -107,6 +108,7 @@ public class RecipeDetailActivity extends AppCompatActivity {
 
     private void checkFavoriteStatus() {
         favoriteController.isFavorite(recipeId, success -> {
+            if (binding == null) return;
             isFavorite = success;
             binding.fabFavorite.setImageResource(
                 isFavorite ? R.drawable.ic_favorite : R.drawable.ic_favorite_border);
@@ -115,6 +117,7 @@ public class RecipeDetailActivity extends AppCompatActivity {
 
     private void loadUserRating() {
         ratingController.getUserRating(recipeId, rating -> {
+            if (binding == null) return;
             if (rating != null) {
                 binding.ratingBarUser.setRating(rating.getStarCount());
                 binding.etComment.setText(rating.getComment());

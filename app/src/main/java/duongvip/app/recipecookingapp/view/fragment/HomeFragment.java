@@ -8,18 +8,22 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.util.Log;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
+
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+
 import duongvip.app.recipecookingapp.adapter.BannerAdapter;
 import duongvip.app.recipecookingapp.adapter.CategoryAdapter;
 import duongvip.app.recipecookingapp.adapter.RecipeAdapter;
@@ -53,8 +57,8 @@ public class HomeFragment extends Fragment {
         loadData();
         binding.tvSeeAll.setOnClickListener(v -> {
             requireActivity().getSupportFragmentManager().beginTransaction()
-                .replace(duongvip.app.recipecookingapp.R.id.fragmentContainer, new AllRecipesFragment())
-                .commit();
+                    .replace(duongvip.app.recipecookingapp.R.id.fragmentContainer, new AllRecipesFragment())
+                    .commit();
         });
         return binding.getRoot();
     }
@@ -109,88 +113,88 @@ public class HomeFragment extends Fragment {
         // Banner: featured recipes sorted by ratingAvg descending
         Log.d(TAG, "loadData: querying featured recipes...");
         FirebaseDatabase.getInstance().getReference(Constants.DB_RECIPES)
-            .orderByChild("isFeatured").equalTo(true)
-            .addValueEventListener(new ValueEventListener() {
-                @Override
-                public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    Log.d(TAG, "banner onDataChange: count=" + snapshot.getChildrenCount());
-                    if (binding == null) return;
-                    bannerList.clear();
-                    for (DataSnapshot child : snapshot.getChildren()) {
-                        Recipe recipe = child.getValue(Recipe.class);
-                        if (recipe != null) {
-                            recipe.setId(child.getKey());
-                            bannerList.add(recipe);
+                .orderByChild("isFeatured").equalTo(true)
+                .addValueEventListener(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        Log.d(TAG, "banner onDataChange: count=" + snapshot.getChildrenCount());
+                        if (binding == null) return;
+                        bannerList.clear();
+                        for (DataSnapshot child : snapshot.getChildren()) {
+                            Recipe recipe = child.getValue(Recipe.class);
+                            if (recipe != null) {
+                                recipe.setId(child.getKey());
+                                bannerList.add(recipe);
+                            }
                         }
+                        bannerList.sort((a, b) -> Double.compare(b.getRatingAvg(), a.getRatingAvg()));
+                        if (bannerList.size() > Constants.BANNER_LIMIT) {
+                            bannerList.subList(Constants.BANNER_LIMIT, bannerList.size()).clear();
+                        }
+                        Log.d(TAG, "banner loaded: " + bannerList.size() + " items");
+                        bannerAdapter.notifyDataSetChanged();
+                        binding.circleIndicator.setViewPager(binding.viewPagerBanner);
                     }
-                    bannerList.sort((a, b) -> Double.compare(b.getRatingAvg(), a.getRatingAvg()));
-                    if (bannerList.size() > Constants.BANNER_LIMIT) {
-                        bannerList.subList(Constants.BANNER_LIMIT, bannerList.size()).clear();
-                    }
-                    Log.d(TAG, "banner loaded: " + bannerList.size() + " items");
-                    bannerAdapter.notifyDataSetChanged();
-                    binding.circleIndicator.setViewPager(binding.viewPagerBanner);
-                }
 
-                @Override
-                public void onCancelled(@NonNull DatabaseError error) {
-                    Log.e(TAG, "banner onCancelled: " + error.getCode() + " — " + error.getMessage());
-                }
-            });
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        Log.e(TAG, "banner onCancelled: " + error.getCode() + " — " + error.getMessage());
+                    }
+                });
 
         // Categories
         Log.d(TAG, "loadData: querying categories...");
         FirebaseDatabase.getInstance().getReference(Constants.DB_CATEGORIES)
-            .addValueEventListener(new ValueEventListener() {
-                @Override
-                public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    Log.d(TAG, "categories onDataChange: count=" + snapshot.getChildrenCount());
-                    if (binding == null) return;
-                    categoryList.clear();
-                    for (DataSnapshot child : snapshot.getChildren()) {
-                        Category cat = child.getValue(Category.class);
-                        if (cat != null) {
-                            cat.setId(child.getKey());
-                            categoryList.add(cat);
+                .addValueEventListener(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        Log.d(TAG, "categories onDataChange: count=" + snapshot.getChildrenCount());
+                        if (binding == null) return;
+                        categoryList.clear();
+                        for (DataSnapshot child : snapshot.getChildren()) {
+                            Category cat = child.getValue(Category.class);
+                            if (cat != null) {
+                                cat.setId(child.getKey());
+                                categoryList.add(cat);
+                            }
                         }
+                        Log.d(TAG, "categories loaded: " + categoryList.size() + " items");
+                        categoryAdapter.notifyDataSetChanged();
                     }
-                    Log.d(TAG, "categories loaded: " + categoryList.size() + " items");
-                    categoryAdapter.notifyDataSetChanged();
-                }
 
-                @Override
-                public void onCancelled(@NonNull DatabaseError error) {
-                    Log.e(TAG, "categories onCancelled: " + error.getCode() + " — " + error.getMessage());
-                }
-            });
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        Log.e(TAG, "categories onCancelled: " + error.getCode() + " — " + error.getMessage());
+                    }
+                });
 
         // Popular recipes: highest viewCount first
         Log.d(TAG, "loadData: querying popular recipes...");
         FirebaseDatabase.getInstance().getReference(Constants.DB_RECIPES)
-            .orderByChild("viewCount").limitToLast(Constants.POPULAR_LIMIT)
-            .addValueEventListener(new ValueEventListener() {
-                @Override
-                public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    Log.d(TAG, "popular onDataChange: count=" + snapshot.getChildrenCount());
-                    if (binding == null) return;
-                    popularList.clear();
-                    for (DataSnapshot child : snapshot.getChildren()) {
-                        Recipe recipe = child.getValue(Recipe.class);
-                        if (recipe != null) {
-                            recipe.setId(child.getKey());
-                            popularList.add(recipe);
+                .orderByChild("viewCount").limitToLast(Constants.POPULAR_LIMIT)
+                .addValueEventListener(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        Log.d(TAG, "popular onDataChange: count=" + snapshot.getChildrenCount());
+                        if (binding == null) return;
+                        popularList.clear();
+                        for (DataSnapshot child : snapshot.getChildren()) {
+                            Recipe recipe = child.getValue(Recipe.class);
+                            if (recipe != null) {
+                                recipe.setId(child.getKey());
+                                popularList.add(recipe);
+                            }
                         }
+                        Collections.reverse(popularList);
+                        Log.d(TAG, "popular loaded: " + popularList.size() + " items");
+                        popularAdapter.notifyDataSetChanged();
                     }
-                    Collections.reverse(popularList);
-                    Log.d(TAG, "popular loaded: " + popularList.size() + " items");
-                    popularAdapter.notifyDataSetChanged();
-                }
 
-                @Override
-                public void onCancelled(@NonNull DatabaseError error) {
-                    Log.e(TAG, "popular onCancelled: " + error.getCode() + " — " + error.getMessage());
-                }
-            });
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        Log.e(TAG, "popular onCancelled: " + error.getCode() + " — " + error.getMessage());
+                    }
+                });
     }
 
     @Override
