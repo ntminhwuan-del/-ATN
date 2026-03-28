@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1013386540452",
+    "project_id": "recipe-cooking-a",
+    "storage_bucket": "recipe-cooking-a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1013386540452:android:5a68b5015dedd6a486bd31",
+        "android_client_info": {
+          "package_name": "duongvip.app.recipecookingapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAgqLoK_wJi-F9_PC-kzN3GGA2grQVwudM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

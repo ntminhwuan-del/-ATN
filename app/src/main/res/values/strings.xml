@@ -1,0 +1,65 @@
+<resources>
+    <string name="app_name">CookGuide</string>
+    <string name="drawer_open">Mở menu</string>
+    <string name="drawer_close">Đóng menu</string>
+
+    <!-- Auth -->
+    <string name="login">Đăng nhập</string>
+    <string name="register">Đăng ký</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="forgot_password">Quên mật khẩu?</string>
+    <string name="change_password">Đổi mật khẩu</string>
+    <string name="email">Email</string>
+    <string name="password">Mật khẩu</string>
+    <string name="confirm_password">Xác nhận mật khẩu</string>
+    <string name="full_name">Họ và tên</string>
+    <string name="no_account">Chưa có tài khoản?</string>
+    <string name="have_account">Đã có tài khoản?</string>
+    <string name="send_reset_email">Gửi email đặt lại</string>
+    <string name="current_password">Mật khẩu hiện tại</string>
+    <string name="new_password">Mật khẩu mới</string>
+    <string name="confirm_new_password">Xác nhận mật khẩu mới</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_all_recipes">Tất cả món ăn</string>
+    <string name="nav_favorite">Yêu thích</string>
+    <string name="nav_history">Lịch sử xem</string>
+    <string name="nav_feedback">Phản hồi</string>
+    <string name="nav_profile">Tài khoản</string>
+
+    <!-- Home -->
+    <string name="section_categories">Thể loại món ăn</string>
+    <string name="section_popular">Món phổ biến</string>
+    <string name="see_all">Xem tất cả</string>
+
+    <!-- Recipe Detail -->
+    <string name="ingredients">Nguyên liệu</string>
+    <string name="steps">Cách thực hiện</string>
+    <string name="view_guide">Xem hướng dẫn chi tiết</string>
+    <string name="your_rating">Đánh giá của bạn</string>
+    <string name="submit_rating">Gửi đánh giá</string>
+    <string name="comment_hint">Nhận xét của bạn (tùy chọn)</string>
+
+    <!-- Feedback -->
+    <string name="feedback_title">Gửi phản hồi</string>
+    <string name="feedback_type">Loại phản hồi</string>
+    <string name="app_rating">Đánh giá ứng dụng</string>
+    <string name="feedback_content">Nội dung</string>
+    <string name="feedback_hint">Nhập ý kiến, góp ý hoặc báo lỗi...</string>
+    <string name="send_feedback">Gửi phản hồi</string>
+
+    <!-- Common -->
+    <string name="loading">Đang tải...</string>
+    <string name="empty_list">Chưa có dữ liệu</string>
+    <string name="empty_favorite">Chưa có món ăn yêu thích</string>
+    <string name="empty_history">Chưa có lịch sử xem</string>
+    <string name="empty_search">Không tìm thấy kết quả</string>
+    <string name="search_hint">Tìm kiếm món ăn...</string>
+    <string name="confirm_logout">Bạn có chắc muốn đăng xuất không?</string>
+    <string name="confirm_clear_history">Xóa toàn bộ lịch sử?</string>
+    <string name="cancel">Hủy</string>
+    <string name="confirm">Xác nhận</string>
+    <string name="minutes">phút</string>
+    <string name="servings_unit">người</string>
+</resources>
