@@ -7,6 +7,7 @@ import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -30,6 +31,7 @@ import duongvip.app.recipecookingapp.view.activity.CategoryDetailActivity;
 import duongvip.app.recipecookingapp.view.activity.RecipeDetailActivity;
 
 public class HomeFragment extends Fragment {
+    private static final String TAG = "CookGuide_Home";
     private FragmentHomeBinding binding;
     private BannerAdapter bannerAdapter;
     private CategoryAdapter categoryAdapter;
@@ -105,11 +107,13 @@ public class HomeFragment extends Fragment {
 
     private void loadData() {
         // Banner: featured recipes sorted by ratingAvg descending
+        Log.d(TAG, "loadData: querying featured recipes...");
         FirebaseDatabase.getInstance().getReference(Constants.DB_RECIPES)
             .orderByChild("isFeatured").equalTo(true)
             .addValueEventListener(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
+                    Log.d(TAG, "banner onDataChange: count=" + snapshot.getChildrenCount());
                     if (binding == null) return;
                     bannerList.clear();
                     for (DataSnapshot child : snapshot.getChildren()) {
@@ -123,19 +127,24 @@ public class HomeFragment extends Fragment {
                     if (bannerList.size() > Constants.BANNER_LIMIT) {
                         bannerList.subList(Constants.BANNER_LIMIT, bannerList.size()).clear();
                     }
+                    Log.d(TAG, "banner loaded: " + bannerList.size() + " items");
                     bannerAdapter.notifyDataSetChanged();
                     binding.circleIndicator.setViewPager(binding.viewPagerBanner);
                 }
 
                 @Override
-                public void onCancelled(@NonNull DatabaseError error) {}
+                public void onCancelled(@NonNull DatabaseError error) {
+                    Log.e(TAG, "banner onCancelled: " + error.getCode() + " — " + error.getMessage());
+                }
             });
 
         // Categories
+        Log.d(TAG, "loadData: querying categories...");
         FirebaseDatabase.getInstance().getReference(Constants.DB_CATEGORIES)
             .addValueEventListener(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
+                    Log.d(TAG, "categories onDataChange: count=" + snapshot.getChildrenCount());
                     if (binding == null) return;
                     categoryList.clear();
                     for (DataSnapshot child : snapshot.getChildren()) {
@@ -145,19 +154,24 @@ public class HomeFragment extends Fragment {
                             categoryList.add(cat);
                         }
                     }
+                    Log.d(TAG, "categories loaded: " + categoryList.size() + " items");
                     categoryAdapter.notifyDataSetChanged();
                 }
 
                 @Override
-                public void onCancelled(@NonNull DatabaseError error) {}
+                public void onCancelled(@NonNull DatabaseError error) {
+                    Log.e(TAG, "categories onCancelled: " + error.getCode() + " — " + error.getMessage());
+                }
             });
 
         // Popular recipes: highest viewCount first
+        Log.d(TAG, "loadData: querying popular recipes...");
         FirebaseDatabase.getInstance().getReference(Constants.DB_RECIPES)
             .orderByChild("viewCount").limitToLast(Constants.POPULAR_LIMIT)
             .addValueEventListener(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
+                    Log.d(TAG, "popular onDataChange: count=" + snapshot.getChildrenCount());
                     if (binding == null) return;
                     popularList.clear();
                     for (DataSnapshot child : snapshot.getChildren()) {
@@ -168,11 +182,14 @@ public class HomeFragment extends Fragment {
                         }
                     }
                     Collections.reverse(popularList);
+                    Log.d(TAG, "popular loaded: " + popularList.size() + " items");
                     popularAdapter.notifyDataSetChanged();
                 }
 
                 @Override
-                public void onCancelled(@NonNull DatabaseError error) {}
+                public void onCancelled(@NonNull DatabaseError error) {
+                    Log.e(TAG, "popular onCancelled: " + error.getCode() + " — " + error.getMessage());
+                }
             });
     }
 
