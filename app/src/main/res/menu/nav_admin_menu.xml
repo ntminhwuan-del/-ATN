@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_admin_dashboard"
+        android:title="Tổng quan"/>
+
+    <item
+        android:id="@+id/nav_admin_recipes"
+        android:title="Quản lý Món ăn"/>
+
+    <item
+        android:id="@+id/nav_admin_categories"
+        android:title="Quản lý Thể loại"/>
+
+    <item
+        android:id="@+id/nav_admin_users"
+        android:title="Quản lý Người dùng"/>
+
+    <item
+        android:id="@+id/nav_admin_ratings"
+        android:title="Đánh giá"/>
+
+    <item
+        android:id="@+id/nav_admin_feedbacks"
+        android:title="Phản hồi"/>
+
+    <item
+        android:id="@+id/nav_admin_logout"
+        android:title="Đăng xuất"/>
+
+</menu>

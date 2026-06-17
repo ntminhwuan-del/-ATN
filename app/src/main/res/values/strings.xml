@@ -30,6 +30,8 @@
 
     <!-- Home -->
     <string name="section_categories">Thể loại món ăn</string>
+    <string name="section_new_recipes">Món ăn mới được thêm</string>
+    <string name="section_hot_week">Món hot trong tuần</string>
     <string name="section_popular">Món phổ biến</string>
     <string name="see_all">Xem tất cả</string>
 

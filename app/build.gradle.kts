@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "duongvip.app.recipecookingapp"
+    namespace = "com.android.recipecookingapp"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "duongvip.app.recipecookingapp"
+        applicationId = "com.android.recipecookingapp"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

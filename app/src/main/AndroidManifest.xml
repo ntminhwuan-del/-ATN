@@ -50,6 +50,17 @@
         <activity
             android:name=".view.activity.CategoryDetailActivity"
             android:exported="false"/>
+        <activity
+            android:name=".view.activity.AdminMainActivity"
+            android:exported="false"/>
+        <activity
+            android:name=".view.activity.AddEditCategoryActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="false"/>
+        <activity
+            android:name=".view.activity.AddEditRecipeActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="false"/>
 
     </application>
 </manifest>

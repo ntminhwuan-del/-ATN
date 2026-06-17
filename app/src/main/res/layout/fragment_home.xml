@@ -39,6 +39,48 @@
             android:overScrollMode="never"
             android:paddingHorizontal="8dp"/>
 
+        <!-- SECTION: MÓN ĂN MỚI -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/section_new_recipes"
+            android:textStyle="bold"
+            android:textSize="@dimen/text_xl"
+            android:textColor="@color/colorTextPrimary"
+            android:layout_margin="@dimen/spacing_md"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvNewRecipes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:clipToPadding="false"/>
+
+        <!-- SECTION: HOT TRONG TUẦN -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/section_hot_week"
+            android:textStyle="bold"
+            android:textSize="@dimen/text_xl"
+            android:textColor="@color/colorTextPrimary"
+            android:layout_margin="@dimen/spacing_md"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvHotWeekRecipes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:clipToPadding="false"/>
+
         <!-- SECTION: MÓN PHỔ BIẾN -->
         <LinearLayout
             android:layout_width="match_parent"
